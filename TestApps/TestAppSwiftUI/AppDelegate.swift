@@ -14,6 +14,9 @@ import AEPCore
 import AEPEdge
 import AEPEdgeConsent
 import AEPEdgeIdentity
+import AEPEdgeMedia
+import AEPMessaging
+import AEPOptimize
 import Compression
 import UIKit
 
@@ -24,19 +27,39 @@ import AEPAssurance
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
     // TODO: Set up the Environment File ID from your Launch property for the preferred environment
-    private let LAUNCH_ENVIRONMENT_FILE_ID = ""
+    private let LAUNCH_ENVIRONMENT_FILE_ID = "3149c49c3910/629a865c475d/launch-82c478370074"
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
         MobileCore.setLogLevel(.trace)
         MobileCore.configureWith(appId: LAUNCH_ENVIRONMENT_FILE_ID)
-        var extensions: [NSObject.Type] = [Edge.self, Identity.self, Consent.self]
+        var extensions: [NSObject.Type] = [Edge.self, Identity.self, Consent.self, Optimize.self, Messaging.self, Media.self]
 
         // MARK: TODO remove this once Assurance has tvOS support.
         #if os(iOS)
         extensions.append(contentsOf: [Assurance.self])
         #endif
         MobileCore.registerExtensions(extensions)
+
+        // Batching config is intentionally NOT set here via `updateConfigurationWith` - it's supplied
+        // by the bundled `ADBMobileEdgeBatchingConfig.json` file instead (see EdgeBundledBatchingConfig),
+        // so this app exercises the real bundled-fallback path end-to-end. An `edge.batching` object set
+        // here would win wholesale over the file, masking whether the file is actually being read.
+
+        // Required for AEPEdgeMedia: MediaState.hasRequiredConfiguration() blocks
+        // MediaRealTimeSession.processMediaEvents() (and so no "MediaEdge event - <type>" Edge event
+        // is ever dispatched) unless both edgeMedia.channel and edgeMedia.playerName are present in the
+        // Configuration shared state. This is unrelated to the Edge batching config above.
+        MobileCore.updateConfigurationWith(configDict: [
+            "edgeMedia.channel": "batching-test-app",
+            "edgeMedia.playerName": "batching-test-player"
+        ])
+
+        // Headless batching-scenario driver: when launched with `-batchingScenario <name>`, run that
+        // scenario end-to-end (consent suspend/resume sequencing) instead of relying on UI taps.
+        if let scenario = BatchingScenarioRunner.requestedScenario() {
+            BatchingScenarioRunner.run(scenario)
+        }
         return true
     }
 

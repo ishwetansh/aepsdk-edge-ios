@@ -16,7 +16,7 @@ end
 def edge_pods
     pod 'AEPEdgeIdentity'
     pod 'AEPEdgeConsent'
-    pod 'AEPEdge', :path => './AEPEdge.podspec'
+    pod 'AEPEdge', '5.1.0'
 end
 
 target 'AEPEdge' do
@@ -25,25 +25,35 @@ end
 
 target 'UnitTests' do
   core_pods
-  pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :tag => 'testutils-5.2.2'
+  # No AEPTestUtils tag is published compatible with AEPCore >= 5.8.0 (required by AEPMessaging);
+  # tracking main until a newer testutils-* tag exists.
+  pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :branch => 'main'
 end
 
 target 'UpstreamIntegrationTests' do
   core_pods
   edge_pods
-  pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :tag => 'testutils-5.2.2'
+  # No AEPTestUtils tag is published compatible with AEPCore >= 5.8.0 (required by AEPMessaging);
+  # tracking main until a newer testutils-* tag exists.
+  pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :branch => 'main'
 end
 
 target 'FunctionalTests' do
   core_pods
   edge_pods
-  pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :tag => 'testutils-5.2.2'
+  pod 'AEPOptimize'
+  # No AEPTestUtils tag is published compatible with AEPCore >= 5.8.0 (required by AEPMessaging);
+  # tracking main until a newer testutils-* tag exists.
+  pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :branch => 'main'
 end
 
 target 'TestAppiOS' do
   core_pods
   edge_pods
   pod 'AEPAssurance'
+  pod 'AEPOptimize'
+  pod 'AEPMessaging'
+  pod 'AEPEdgeMedia'
 end
 
 target 'TestApptvOS' do

@@ -1,67 +1,90 @@
 PODS:
-  - AEPAssurance (5.0.1):
+  - AEPAssurance (5.0.3):
     - AEPCore (< 6.0.0, >= 5.0.0)
     - AEPServices (< 6.0.0, >= 5.0.0)
-  - AEPCore (5.3.1):
+  - AEPCore (5.10.0):
     - AEPRulesEngine (< 6.0.0, >= 5.0.0)
-    - AEPServices (< 6.0.0, >= 5.3.1)
-  - AEPEdge (5.0.3):
+    - AEPServices (< 6.0.0, >= 5.10.0)
+  - AEPEdge (5.1.0):
     - AEPCore (< 6.0.0, >= 5.3.1)
     - AEPEdgeIdentity (< 6.0.0, >= 5.0.0)
-  - AEPEdgeConsent (5.0.0):
+  - AEPEdgeConsent (5.0.2):
     - AEPCore (< 6.0.0, >= 5.0.0)
     - AEPEdge (< 6.0.0, >= 5.0.0)
-  - AEPEdgeIdentity (5.0.0):
+  - AEPEdgeIdentity (5.1.0):
+    - AEPCore (< 6.0.0, >= 5.10.0)
+  - AEPEdgeMedia (5.0.0):
     - AEPCore (< 6.0.0, >= 5.0.0)
+    - AEPEdge (< 6.0.0, >= 5.0.0)
+  - AEPMessaging (5.15.0):
+    - AEPCore (< 6.0.0, >= 5.8.0)
+    - AEPEdge (< 6.0.0, >= 5.0.2)
+    - AEPEdgeIdentity (< 6.0.0, >= 5.0.0)
+    - AEPMessagingLiveActivity (< 6.0.0, >= 5.7.0)
+    - AEPServices (< 6.0.0, >= 5.8.0)
+  - AEPMessagingLiveActivity (5.15.0)
+  - AEPOptimize (5.7.0):
+    - AEPCore (< 6.0.0, >= 5.4.0)
+    - AEPEdge (< 6.0.0, >= 5.0.0)
   - AEPRulesEngine (5.0.0)
-  - AEPServices (5.3.1)
-  - AEPTestUtils (5.2.2):
-    - AEPCore (< 6.0.0, >= 5.2.0)
-    - AEPServices (< 6.0.0, >= 5.2.0)
+  - AEPServices (5.10.0)
+  - AEPTestUtils (5.6.0):
+    - AEPCore (< 6.0.0, >= 5.6.0)
+    - AEPServices (< 6.0.0, >= 5.6.0)
   - SwiftLint (0.52.0)
 
 DEPENDENCIES:
   - AEPAssurance
   - AEPCore
-  - AEPEdge (from `./AEPEdge.podspec`)
+  - AEPEdge (= 5.1.0)
   - AEPEdgeConsent
   - AEPEdgeIdentity
-  - AEPTestUtils (from `https://github.com/adobe/aepsdk-core-ios.git`, tag `testutils-5.2.2`)
+  - AEPEdgeMedia
+  - AEPMessaging
+  - AEPOptimize
+  - AEPTestUtils (from `https://github.com/adobe/aepsdk-core-ios.git`, branch `main`)
   - SwiftLint (= 0.52.0)
 
 SPEC REPOS:
   trunk:
     - AEPAssurance
     - AEPCore
+    - AEPEdge
     - AEPEdgeConsent
     - AEPEdgeIdentity
+    - AEPEdgeMedia
+    - AEPMessaging
+    - AEPMessagingLiveActivity
+    - AEPOptimize
     - AEPRulesEngine
     - AEPServices
     - SwiftLint
 
 EXTERNAL SOURCES:
-  AEPEdge:
-    :path: "./AEPEdge.podspec"
   AEPTestUtils:
+    :branch: main
     :git: https://github.com/adobe/aepsdk-core-ios.git
-    :tag: testutils-5.2.2
 
 CHECKOUT OPTIONS:
   AEPTestUtils:
+    :commit: 5dc47fa8aeb661b9083f8b62237311dc758955ba
     :git: https://github.com/adobe/aepsdk-core-ios.git
-    :tag: testutils-5.2.2
 
 SPEC CHECKSUMS:
-  AEPAssurance: df04baeace42befb0cc213fd6cdfe51651d11ba6
-  AEPCore: 28191f2df03225a5e88b6f8f343f7e18a604c9ef
-  AEPEdge: 105afc7958acd7c016d57f7ac1d6f632bf05e6ee
-  AEPEdgeConsent: d7db1d19eb4c1e2146360ed3c8df315f671b26d5
-  AEPEdgeIdentity: 3161ff33434586962946912d6b8e9e8fca1c4d23
+  AEPAssurance: 3ab00d47a40bc6c6cb2000689e0dcfa595cda250
+  AEPCore: f3340981c5f734f52cf1f6570ec1ba27765c4a37
+  AEPEdge: eb1c6b2e6d52b787adbe5821f3375cc6f83bf587
+  AEPEdgeConsent: b5a54985b79ee0222b1f1fc4b0859f8b8afed07a
+  AEPEdgeIdentity: 66f3314af3729c15d398fd71662a7702cb1e8cdf
+  AEPEdgeMedia: 0540fe2617f3069b6454b226d1d7411171b733f6
+  AEPMessaging: 5f0ee138ac23192f1aaabd845a7a085ece39f907
+  AEPMessagingLiveActivity: 8eb30ae01f0cb38063a1a7711a5cc29fd920b256
+  AEPOptimize: e580174ee66cecc2f847efd94e676dd197e7923e
   AEPRulesEngine: fe5800653a4bee07b1e41e61b4d5551f0dba557b
-  AEPServices: fcba979e90f6916b066aa66f016700d7b7534d96
-  AEPTestUtils: 61de2086056f4aa3223dc7d035991ef4fdacbfdb
+  AEPServices: eaa574567b585ba5588a633dfd0f3e2c2d50f525
+  AEPTestUtils: 2bbed995c8974f6f6d92058db88d6cd2e4a7f869
   SwiftLint: 13280e21cdda6786ad908dc6e416afe5acd1fcb7
 
-PODFILE CHECKSUM: 4837da7fb6019ebb291c28bffd4cd772e0899dc5
+PODFILE CHECKSUM: ee6b6c389924792921de3866a86830c02d35dd57
 
 COCOAPODS: 1.16.2

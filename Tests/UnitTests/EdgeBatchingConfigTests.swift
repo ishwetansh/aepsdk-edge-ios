@@ -178,4 +178,42 @@ class EdgeBatchingConfigTests: XCTestCase {
                             "validGroup": [entry("media.play", true)]])
         XCTAssertTrue(config.isEventTypeBatchable("media.play"))
     }
+
+    // MARK: - Exact vs. wildcard conflicts
+
+    /// An exact entry that is disabled must not suppress a matching *enabled* wildcard: the exact
+    /// set is never populated by disabled entries, so the wildcard is still consulted and wins.
+    func testDisabledExactEntryDoesNotSuppressMatchingEnabledWildcard() {
+        let config = parse([enabledKey: true,
+                            "media": [entry("media.sessionStart", false)],
+                            wildcardsKey: [entry("media.*", true)]])
+        XCTAssertTrue(config.isEventTypeBatchable("media.sessionStart"))
+    }
+
+    /// A disabled wildcard must not suppress a matching *enabled* exact entry: the exact-match
+    /// check short-circuits before the wildcard set is ever consulted.
+    func testEnabledExactEntryIsBatchableEvenWithMatchingWildcardDisabled() {
+        let config = parse([enabledKey: true,
+                            "media": [entry("media.sessionStart", true)],
+                            wildcardsKey: [entry("media.*", false)]])
+        XCTAssertTrue(config.isEventTypeBatchable("media.sessionStart"))
+    }
+
+    /// Neither an enabled exact entry nor an enabled wildcard can be cancelled out by the other
+    /// being disabled elsewhere; the type is batchable if either independently says so.
+    func testExactAndWildcardBothEnabledForSameTypeIsBatchable() {
+        let config = parse([enabledKey: true,
+                            "media": [entry("media.sessionStart", true)],
+                            wildcardsKey: [entry("media.*", true)]])
+        XCTAssertTrue(config.isEventTypeBatchable("media.sessionStart"))
+    }
+
+    /// Only when a type is disabled (or absent) in every exact entry AND not matched by any
+    /// enabled wildcard is it non-batchable.
+    func testExactDisabledAndNoMatchingWildcardIsNotBatchable() {
+        let config = parse([enabledKey: true,
+                            "media": [entry("media.sessionStart", false)],
+                            wildcardsKey: [entry("commerce.*", true)]])
+        XCTAssertFalse(config.isEventTypeBatchable("media.sessionStart"))
+    }
 }
